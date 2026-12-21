@@ -1,24 +1,65 @@
-name: Build Zokiihub Studio
+name: Build Zokiihub
 
+# Runs on every publish from the phone too, so the PKG always has the latest content.
 on:
   push:
     branches: [main, master]
-    paths-ignore: ['content/**']
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: zokiihub-build
+  cancel-in-progress: true
+
 jobs:
-  android:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
       - name: Unpack project zip
         run: |
-          if [ -f zokiihub-mobile.zip ]; then unzip -o zokiihub-mobile.zip; fi
+          if [ -f zokiihub.zip ]; then unzip -o zokiihub.zip; fi
 
+      # ---------- PS4 PKG ----------
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: PS4 build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld libfribidi0 fonts-dejavu-core
+          pip install pillow
+
+      - name: OpenOrbis toolchain
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/tc.tar.gz" https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz
+          tar xzf "$RUNNER_TEMP/tc.tar.gz" -C "$RUNNER_TEMP"
+
+      # The PKG tool needs the old OpenSSL 1.1, so build it once and cache it.
+      - uses: actions/cache@v4
+        id: ssl
+        with:
+          path: ~/ossl
+          key: openssl-1.1.1w-ubuntu2404
+
+      - name: Build OpenSSL 1.1
+        if: steps.ssl.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch OpenSSL_1_1_1w https://github.com/openssl/openssl.git ~/ossl
+          cd ~/ossl
+          ./config shared no-tests
+          make -j"$(nproc)" build_libs
+
+      - name: Build PKG
+        run: |
+          LD_LIBRARY_PATH="$HOME/ossl" OO_PS4_TOOLCHAIN="$RUNNER_TEMP/OpenOrbis/PS4Toolchain" bash ps4/build.sh
+          cp ps4/build/*.pkg Zokiihub.pkg
+
+      # ---------- Android APK ----------
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -38,6 +79,7 @@ jobs:
             git config user.email github-actions@users.noreply.github.com
             git add mobile/debug.keystore
             git commit -m "Add signing key"
+            git pull --rebase --autostash
             git push
           fi
 
@@ -50,5 +92,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "build-$GITHUB_RUN_NUMBER" ZokiihubStudio.apk \
-            --title "Zokiihub Studio $GITHUB_RUN_NUMBER" --notes "APK"
+          gh release create "build-$GITHUB_RUN_NUMBER" Zokiihub.pkg ZokiihubStudio.apk \
+            --title "Zokiihub $GITHUB_RUN_NUMBER" --notes "PS4 PKG + Android APK" --latest
