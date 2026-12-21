@@ -1,1 +1,54 @@
+name: Build Zokiihub Studio
 
+on:
+  push:
+    branches: [main, master]
+    paths-ignore: ['content/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack project zip
+        run: |
+          if [ -f zokiihub-mobile.zip ]; then unzip -o zokiihub-mobile.zip; fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      # Created once and saved in the repo, so app updates install over the old one.
+      - name: Signing key
+        run: |
+          if [ ! -f mobile/debug.keystore ]; then
+            keytool -genkeypair -keystore mobile/debug.keystore -storepass android -keypass android \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Zokiihub"
+            git config user.name github-actions
+            git config user.email github-actions@users.noreply.github.com
+            git add mobile/debug.keystore
+            git commit -m "Add signing key"
+            git push
+          fi
+
+      - name: Build APK
+        run: |
+          gradle -p mobile assembleDebug --no-daemon
+          cp mobile/app/build/outputs/apk/debug/app-debug.apk ZokiihubStudio.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-$GITHUB_RUN_NUMBER" ZokiihubStudio.apk \
+            --title "Zokiihub Studio $GITHUB_RUN_NUMBER" --notes "APK"
