@@ -21,7 +21,14 @@ jobs:
 
       - name: Unpack project zip
         run: |
-          for f in zokiihub-v2*.zip; do if [ -f "$f" ]; then unzip -o "$f"; fi; done
+          # a damaged zip is skipped; the three parts override the single file
+          for f in zokiihub-v2.zip zokiihub-v2-*.zip; do
+            [ -f "$f" ] || continue
+            if unzip -tq "$f" >/dev/null 2>&1; then unzip -o "$f"; else echo "::warning::damaged file skipped: $f"; fi
+          done
+          for need in ps4/build.sh ps4/main.cpp mobile/settings.gradle vendor/bg.mp4 vendor/orbx.7z vendor/oxagon.zip; do
+            if [ ! -f "$need" ]; then echo "::error::missing $need - upload zokiihub-v2-1.zip, -2.zip and -3.zip"; exit 1; fi
+          done
 
       # ---------- PS4 PKG ----------
       - uses: actions/setup-python@v5
