@@ -1,6 +1,28 @@
 {
  "items": [
   {
+   "id": "mxylk69l",
+   "type": "script",
+   "spawn": "",
+   "activation": "",
+   "desc": "اليوم جيتكم بأقوى سكريبت زومبي قصة وتشويق وغموض واكشن ...الخ\nالسكريبت فيه قصة لازم لك  من 3 الى 7 ساعات عشان تختمه \nالتحكم :\nL1+يمين = يفتح الحقيبة \nL1+يسار = يفتح قائمة التطوير\nانشاء الله يعجبكم السكريبت \nوصلي على النبي🌹",
+   "images": [],
+   "title": "اقوى سكريبت زومبي GKZ",
+   "path": "/data/oxagon/scripts",
+   "category": "",
+   "mode": "",
+   "fileName": "GKZ_English_1.1.oxc",
+   "size": 1365740,
+   "parts": [
+    "GKZ_English_1.1.oxc"
+   ],
+   "video": [
+    "video_20261221_131945_00104327.mp4"
+   ],
+   "releaseId": 492675891,
+   "tag": "files-mxylk69l"
+  },
+  {
    "id": "mxyaooza",
    "type": "post",
    "spawn": "",
