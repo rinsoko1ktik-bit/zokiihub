@@ -16,28 +16,6 @@
    "video": [],
    "releaseId": 0,
    "tag": "files-mxyaooza"
-  },
-  {
-   "id": "mxxrrqnd",
-   "type": "script",
-   "spawn": "",
-   "path": "data/Oxagon/scripts",
-   "desc": "اقوى سكريبت زومبي قصة في العالم\nفيه الغاز وقصة\nالتحكم: \nL1+سهم يمين = الحقيبة\nL1+سهم يسار= الترقيات",
-   "images": [],
-   "videos": [
-    "content/files/mxxrrqnd/vid0_1000619113.mp4",
-    "content/files/mxxrrqnd/vid1_1000619111.mp4"
-   ],
-   "title": "GKZ",
-   "category": "",
-   "mode": "",
-   "fileName": "GKZ_English_1.1.oxc",
-   "size": 1365740,
-   "releaseId": 491866062,
-   "tag": "files-mxxrrqnd",
-   "parts": [
-    "GKZ_English_1.1.oxc"
-   ]
   }
  ]
 }
