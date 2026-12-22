@@ -21,7 +21,7 @@ jobs:
 
       - name: Unpack project zip
         run: |
-          if [ -f zokiihub.zip ]; then unzip -o zokiihub.zip; fi
+          for f in zokiihub-v2*.zip; do if [ -f "$f" ]; then unzip -o "$f"; fi; done
 
       # ---------- PS4 PKG ----------
       - uses: actions/setup-python@v5
@@ -31,7 +31,7 @@ jobs:
       - name: PS4 build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld libfribidi0 fonts-dejavu-core
+          sudo apt-get install -y clang lld ffmpeg libfribidi0 fonts-dejavu-core
           pip install pillow
 
       - name: OpenOrbis toolchain
@@ -55,6 +55,8 @@ jobs:
           make -j"$(nproc)" build_libs
 
       - name: Build PKG
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           LD_LIBRARY_PATH="$HOME/ossl" OO_PS4_TOOLCHAIN="$RUNNER_TEMP/OpenOrbis/PS4Toolchain" bash ps4/build.sh
           cp ps4/build/*.pkg Zokiihub.pkg
