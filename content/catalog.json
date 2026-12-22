@@ -1,6 +1,28 @@
 {
  "items": [
   {
+   "id": "mxyrtorw",
+   "type": "mod",
+   "spawn": "مود جرافيكس اسطوري",
+   "activation": "",
+   "desc": "سكريبت خفيف بس اسطوري\nيضيف واقعية للعبة",
+   "images": [],
+   "title": "",
+   "path": "/data/orbx/",
+   "category": "other",
+   "mode": "replace",
+   "fileName": "orbx.zip",
+   "size": 92356,
+   "parts": [
+    "orbx.zip"
+   ],
+   "video": [],
+   "clips": [],
+   "folder": "orbx",
+   "releaseId": 492938360,
+   "tag": "files-mxyrtorw"
+  },
+  {
    "id": "mxypyod2",
    "type": "mod",
    "spawn": "",
