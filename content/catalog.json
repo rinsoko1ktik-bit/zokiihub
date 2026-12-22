@@ -1,6 +1,28 @@
 {
  "items": [
   {
+   "id": "mxyx02dd",
+   "type": "script",
+   "spawn": "",
+   "activation": "",
+   "desc": "سكريبت زومبي",
+   "images": [],
+   "title": "",
+   "path": "/data/Oxagon/scripts",
+   "category": "",
+   "mode": "",
+   "fileName": "GKZ_English_1.1.oxc",
+   "size": 1365740,
+   "parts": [
+    "GKZ_English_1.1.oxc"
+   ],
+   "video": [],
+   "clips": [],
+   "folder": "",
+   "releaseId": 493161339,
+   "tag": "files-mxyx02dd"
+  },
+  {
    "id": "mxyvgwew",
    "type": "mod",
    "spawn": "مود جرافيكس خفيف بس خيالي",
